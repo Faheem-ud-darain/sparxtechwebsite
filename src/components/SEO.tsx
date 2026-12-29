@@ -4,6 +4,9 @@ import { CONTACT_INFO, SOCIAL_LINKS } from '@/data/constants';
 
 interface SEOProps {
   title?: string;
+  seoTitle?: string;
+  article?: { author: string; date: string; type?: "NewsArticle" | "BlogPosting" };
+  imageAlt?: string;
   description?: string;
   keywords?: string;
   canonical?: string;
@@ -14,6 +17,9 @@ interface SEOProps {
 
 const SEO = ({
   title = "SPARX Studioz & Technologies | Digital Crafting & Innovation",
+  seoTitle,
+  article,
+  imageAlt,
   description = "A premium digital agency specializing in high-end web experiences, software solutions, and creative design.",
   keywords = "software development, 3d web development, digital marketing, meta ads, custom software, graphics design, video editing, SPARX",
   canonical,
@@ -23,7 +29,7 @@ const SEO = ({
 }: SEOProps) => {
   const location = useLocation();
   const siteName = "SPARX Studioz & Technologies";
-  const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+  const fullTitle = seoTitle || (title.includes(siteName) ? title : `${title} | ${siteName}`);
 
   // Dynamically resolve the canonical URL if not explicitly provided
   const siteUrl = "https://sparxtechwebsite.vercel.app";
@@ -60,7 +66,8 @@ const SEO = ({
   if (location.pathname.startsWith('/blog/') && ogType === 'article') {
     schema = {
       "@context": "https://schema.org",
-      "@type": "BlogPosting",
+      "@type": article?.type || "BlogPosting",
+      ...(article?.date ? { datePublished: article.date, dateModified: article.date } : {}),
       "headline": title,
       "description": description,
       "image": activeOgImage,
@@ -74,7 +81,8 @@ const SEO = ({
       },
       "author": {
         "@type": "Organization",
-        "name": siteName
+        "name": article?.author || siteName,
+        ...(article?.author === siteName ? { url: `${siteUrl}/about` } : {})
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -120,6 +128,9 @@ const SEO = ({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content={ogType} />
+      <meta property="og:url" content={activeCanonical} />
+      {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+      {article?.date && <meta property="article:published_time" content={article.date} />}
       <meta property="og:image" content={activeOgImage} />
       <meta property="og:site_name" content={siteName} />
 
@@ -128,6 +139,7 @@ const SEO = ({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={activeOgImage} />
+      {imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
       <meta name="twitter:site" content={twitterHandle} />
       <meta name="twitter:creator" content={twitterHandle} />
 

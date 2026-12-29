@@ -203,7 +203,9 @@ const Blog = () => {
                     <div className="relative aspect-video overflow-hidden">
                       <img 
                         src={post.image} 
-                        alt={post.title} 
+                        alt={post.imageAlt || post.title}
+                        width={post.imageWidth}
+                        height={post.imageHeight}
                         className="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-transparent" />

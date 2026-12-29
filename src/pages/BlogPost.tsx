@@ -50,7 +50,12 @@ const BlogPost = () => {
     <div className="relative min-h-screen text-white selection:bg-green-500/30">
       <SEO 
         title={post.title} 
-        description={post.excerpt} 
+        seoTitle={post.seoTitle}
+        description={post.excerpt}
+        keywords={post.tags.join(', ')}
+        ogImage={post.image}
+        imageAlt={post.imageAlt}
+        article={{ author: post.author, date: post.date, type: post.articleType }}
         ogType="article"
       />
 
@@ -92,7 +97,7 @@ const BlogPost = () => {
                   <div className="h-8 w-[1px] bg-white/10" />
                   <div className="flex items-center gap-4 text-[10px] text-gray-500 uppercase tracking-widest">
                     <span className="flex items-center gap-1.5"><Calendar className="w-3 h-3" /> {new Date(post.date).toLocaleDateString()}</span>
-                    <span className="flex items-center gap-1.5"><Clock className="w-3 h-3" /> {post.readTime} read</span>
+                    <span className="flex items-center gap-1.5"><Clock className="w-3 h-3" /> {post.readTime}</span>
                   </div>
                 </div>
 
@@ -111,7 +116,10 @@ const BlogPost = () => {
             <div className="rounded-3xl overflow-hidden border border-white/10 aspect-video relative group">
               <img 
                 src={post.image} 
-                alt={post.title} 
+                alt={post.imageAlt || post.title}
+                width={post.imageWidth}
+                height={post.imageHeight}
+                fetchPriority="high"
                 className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000 scale-105 group-hover:scale-100" 
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#030303]/60 to-transparent" />

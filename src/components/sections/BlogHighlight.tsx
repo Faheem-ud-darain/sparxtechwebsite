@@ -89,9 +89,9 @@ const BlogHighlight = () => {
                       <div className="relative aspect-[16/10] overflow-hidden">
                         <img 
                           src={post.image} 
-                          alt={post.title}
-                          width={600}
-                          height={375}
+                          alt={post.imageAlt || post.title}
+                          width={post.imageWidth || 600}
+                          height={post.imageHeight || 375}
                           decoding="async"
                           className="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
                           loading="lazy"

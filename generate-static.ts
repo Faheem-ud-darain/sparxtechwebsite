@@ -231,7 +231,7 @@ for (const block of projectBlocks) {
 
 // 3. Parse blogs from Markdown files
 const blogDir = path.resolve(__dirname, './src/content/blog');
-const blogs: Array<{ slug: string; title: string; excerpt: string; image: string; author: string; date: string; content: string }> = [];
+const blogs: Array<{ slug: string; title: string; excerpt: string; image: string; author: string; date: string; content: string; seoTitle?: string; imageAlt?: string; imageWidth?: number; imageHeight?: number; tags: string[]; articleType: string }> = [];
 
 if (fs.existsSync(blogDir)) {
   const blogFiles = fs.readdirSync(blogDir).filter(file => file.endsWith('.md'));
@@ -245,6 +245,12 @@ if (fs.existsSync(blogDir)) {
       image: data.image || '/og-image.jpg',
       author: data.author || 'Sparx AI Research',
       date: data.date || '',
+      seoTitle: data.seoTitle,
+      imageAlt: data.imageAlt,
+      imageWidth: Number(data.imageWidth) || undefined,
+      imageHeight: Number(data.imageHeight) || undefined,
+      tags: Array.isArray(data.tags) ? data.tags : [],
+      articleType: data.articleType === 'NewsArticle' ? 'NewsArticle' : 'BlogPosting',
       content: markdownBody
     });
   }
@@ -260,6 +266,8 @@ interface Route {
   ogType: string;
   bodyHtml?: string;
   schema?: any;
+  imageAlt?: string;
+  articleDate?: string;
 }
 
 // 4. Construct all routes
@@ -380,6 +388,7 @@ const routes: Route[] = [
         <article>
           <h1>${blog.title}</h1>
           <p class="meta"><strong>Published by:</strong> ${blog.author} | <strong>Date:</strong> ${blog.date}</p>
+          ${blog.imageAlt && blog.imageWidth && blog.imageHeight ? `<img src="${blog.image}" alt="${blog.imageAlt}" width="${blog.imageWidth}" height="${blog.imageHeight}" style="max-width:100%;height:auto" fetchpriority="high" />` : ''}
           <div class="content">
             ${markdownToHtml(blog.content)}
           </div>
@@ -389,12 +398,25 @@ const routes: Route[] = [
 
     return {
       path: `/blog/${blog.slug}`,
-      title: `${blog.title} | Blog | ${SITE_NAME}`,
+      title: blog.seoTitle || `${blog.title} | Blog | ${SITE_NAME}`,
       description: blog.excerpt,
-      keywords: 'tech blog, web development, digital insights, artificial intelligence, design trends',
-      ogImage: blog.image.startsWith('http') ? blog.image : blog.image,
+      keywords: blog.tags.join(', '),
+      ogImage: blog.image,
+      imageAlt: blog.imageAlt,
+      articleDate: blog.date,
       ogType: 'article',
-      bodyHtml: blogHtml
+      bodyHtml: blogHtml,
+      schema: {
+        '@context': 'https://schema.org',
+        '@type': blog.articleType,
+        headline: blog.title,
+        description: blog.excerpt,
+        image: blog.image.startsWith('http') ? blog.image : `${SITE_URL}${blog.image}`,
+        ...(blog.date ? { datePublished: blog.date, dateModified: blog.date } : {}),
+        author: { '@type': 'Organization', name: blog.author, ...(blog.author === SITE_NAME ? { url: `${SITE_URL}/about` } : {}) },
+        publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.jpg` } },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${blog.slug}` }
+      }
     };
   }),
   // Service Pages
@@ -463,16 +485,19 @@ routes.forEach(route => {
     <meta property="og:title" content="${route.title}" />
     <meta property="og:description" content="${route.description}" />
     <meta property="og:image" content="${ogImgUrl}" />
+    ${route.imageAlt ? `<meta property="og:image:alt" content="${route.imageAlt}" />` : ''}
+    ${route.articleDate ? `<meta property="article:published_time" content="${route.articleDate}" />` : ''}
     <meta property="og:site_name" content="${SITE_NAME}" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="${fullUrl}" />
-    <meta property="twitter:title" content="${route.title}" />
-    <meta property="twitter:description" content="${route.description}" />
-    <meta property="twitter:image" content="${ogImgUrl}" />
-    <meta property="twitter:site" content="@sparxstudioz" />
-    <meta property="twitter:creator" content="@sparxstudioz" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="${fullUrl}" />
+    <meta name="twitter:title" content="${route.title}" />
+    <meta name="twitter:description" content="${route.description}" />
+    <meta name="twitter:image" content="${ogImgUrl}" />
+    ${route.imageAlt ? `<meta name="twitter:image:alt" content="${route.imageAlt}" />` : ''}
+    <meta name="twitter:site" content="@sparxstudioz" />
+    <meta name="twitter:creator" content="@sparxstudioz" />
 
     <!-- Additional SEO -->
     <meta name="robots" content="index, follow" />
@@ -482,6 +507,8 @@ routes.forEach(route => {
   if (route.schema) {
     seoTags += `\n\n    <!-- Structured Data Schema -->\n    <script type="application/ld+json">\n      ${JSON.stringify(route.schema, null, 2)}\n    </script>`;
   }
+
+  seoTags = seoTags.replace(/<(meta|link|script)(?=\s)/g, '<$1 data-rh="true"');
 
   // Replace placeholders in base template
   let pageContent = baseTemplate

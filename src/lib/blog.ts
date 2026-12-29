@@ -1,5 +1,10 @@
 export interface BlogPost {
   slug: string;
+  seoTitle?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  articleType?: "NewsArticle" | "BlogPosting";
   title: string;
   date: string;
   author: string;
@@ -55,6 +60,11 @@ export const getPosts = (): BlogPost[] => {
     return {
       slug,
       title: data.title || slug,
+      seoTitle: data.seoTitle,
+      imageAlt: data.imageAlt,
+      imageWidth: Number(data.imageWidth) || undefined,
+      imageHeight: Number(data.imageHeight) || undefined,
+      articleType: data.articleType === 'NewsArticle' ? 'NewsArticle' : 'BlogPosting',
       date: data.date || '',
       author: data.author || '',
       category: data.category || 'General',
