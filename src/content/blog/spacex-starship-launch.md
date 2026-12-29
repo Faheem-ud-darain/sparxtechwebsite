@@ -4,7 +4,10 @@ date: "2026-05-20"
 author: "Sparx Aerospace Team"
 category: "Space"
 excerpt: "How SpaceX’s latest Starship launch test marks a turning point for global telecommunications, heavy payloads, and human spaceflight."
-image: "/blog/spacex.png"
+image: "/blog/responsive/spacex-starship-launch-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/spacex-starship-launch-640.webp 640w, /blog/responsive/spacex-starship-launch-1024.webp 1024w"
 readTime: "5 min read"
 tags: ["SpaceX", "Starship", "Aerospace", "Technology", "Mars"]
 ---

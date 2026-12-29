@@ -2,9 +2,10 @@
 title: "Pakistan Bank Cyberattack Fears: Banking Apps Go Offline"
 seoTitle: "Pakistan Bank Cyberattack Fears: App Outages | SPARX"
 excerpt: "Pakistan’s banking apps face disruptions on December 29, 2026. See what is confirmed about Easypaisa, JazzCash, Raast and the reported cyber threat."
-image: "/blog/pakistan-banking-cyber-threat.webp"
-imageWidth: "1200"
-imageHeight: "800"
+image: "/blog/responsive/pakistan-bank-cyberattack-app-outages-december-2026-1200.webp"
+imageWidth: 1200
+imageHeight: 800
+imageSrcSet: "/blog/responsive/pakistan-bank-cyberattack-app-outages-december-2026-640.webp 640w, /blog/responsive/pakistan-bank-cyberattack-app-outages-december-2026-1200.webp 1200w"
 imageAlt: "Conceptual illustration of a secure smartphone payment network and bank buildings against a green Pakistani crescent and star"
 author: "SPARX Studioz & Technologies"
 date: "2026-12-29"

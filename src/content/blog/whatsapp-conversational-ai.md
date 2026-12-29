@@ -4,7 +4,10 @@ date: "2026-05-15"
 author: "AI Solutions Architect"
 category: "Technology"
 excerpt: "WhatsApp is trending as the ultimate channel for business growth. Learn how AI-powered automation is changing the game."
-image: "/blog/whatsapp.png"
+image: "/blog/responsive/whatsapp-conversational-ai-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/whatsapp-conversational-ai-640.webp 640w, /blog/responsive/whatsapp-conversational-ai-1024.webp 1024w"
 readTime: "5 min read"
 tags: ["WhatsApp", "AI", "Automation", "Customer Experience", "Scale"]
 ---

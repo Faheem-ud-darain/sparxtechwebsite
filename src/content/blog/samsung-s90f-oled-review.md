@@ -4,7 +4,10 @@ date: "2024-05-15"
 author: "Tech Insights Team"
 category: "Technology"
 excerpt: "The Samsung S90F OLED 4K is making waves in the smart TV market. Here is why it might be the best display of the year."
-image: "/blog/samsung-s90f-thumbnail.png"
+image: "/blog/responsive/samsung-s90f-oled-review-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/samsung-s90f-oled-review-640.webp 640w, /blog/responsive/samsung-s90f-oled-review-1024.webp 1024w"
 readTime: "8 min"
 tags: ["Samsung", "OLED", "4K TV", "Home Cinema", "Smart TV"]
 ---

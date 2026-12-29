@@ -6,15 +6,15 @@ export const ScrollToTop = () => {
 
   useEffect(() => {
     if (hash) {
-      // Small delay to allow PageLoader and content to render
-      const timer = setTimeout(() => {
-        const id = hash.replace('#', '');
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 1500); // Wait for PageLoader transition to clear fully
-      return () => clearTimeout(timer);
+      let attempts = 0;
+      const scroll = () => {
+        const element = document.getElementById(hash.slice(1));
+        if (element) { element.scrollIntoView({ behavior: 'smooth' }); clearInterval(timer); }
+        else if (++attempts >= 30) clearInterval(timer);
+      };
+      const timer = setInterval(scroll, 100);
+      scroll();
+      return () => clearInterval(timer);
     } else {
       window.scrollTo(0, 0);
     }

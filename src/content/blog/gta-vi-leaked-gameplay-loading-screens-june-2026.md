@@ -1,7 +1,10 @@
 ---
 title: "GTA VI Leaked Gameplay & Loading Screens (June 2026)"
 excerpt: "New GTA VI leaked gameplay and loading screens reveal map details, UI, and mechanics. Watch the footage before Rockstar takes it down."
-image: "/blog/gta_vi_leak.png"
+image: "/blog/responsive/gta-vi-leaked-gameplay-loading-screens-june-2026-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/gta-vi-leaked-gameplay-loading-screens-june-2026-640.webp 640w, /blog/responsive/gta-vi-leaked-gameplay-loading-screens-june-2026-1024.webp 1024w"
 author: "Sparx Gaming Desk"
 date: "2026-06-16"
 category: "Gaming"

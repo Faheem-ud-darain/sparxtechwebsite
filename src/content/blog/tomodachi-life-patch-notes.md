@@ -4,7 +4,10 @@ date: "2026-05-15"
 author: "Sparx Editorial"
 category: "Gaming"
 excerpt: "The latest Tomodachi Life update is finally here. From new Mii personality traits to expanded island activities, here are the full patch notes and what they mean for your virtual community."
-image: "/blog/tomodachi.png"
+image: "/blog/responsive/tomodachi-life-patch-notes-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/tomodachi-life-patch-notes-640.webp 640w, /blog/responsive/tomodachi-life-patch-notes-1024.webp 1024w"
 readTime: "6 min read"
 tags: ["Tomodachi Life", "Nintendo Switch", "Patch Notes", "Gaming Updates"]
 ---

@@ -17,12 +17,12 @@ import ToothClinicImg from '@/assets/tooth_clinic_featured.webp';
 import WizStrapzImg from '@/assets/wizstrapz_featured.webp';
 
 // Graphics Design project assets
-import NMAWatchGraphics from '@/assets/nma_watch_graphics.png';
+import NMAWatchGraphics from '@/assets/nma_watch_graphics.webp';
 import HDOPakistanBranding from '@/assets/hdo_pakistan_featured.webp';
 import SACosmeticsBranding from '@/assets/sa_cosmetics_featured.webp';
-import SAMAssociatesBranding from '@/assets/sam_associates_branding.png';
+import SAMAssociatesBranding from '@/assets/sam_associates_branding.webp';
 import SyloFlowBrandIdentity from '@/assets/syloflow_featured.webp';
-import SterlingSmilesImg from '@/assets/sterling_smiles.png';
+import SterlingSmilesImg from '@/assets/sterling_smiles.webp';
 
 export const mockProjects = [
   {

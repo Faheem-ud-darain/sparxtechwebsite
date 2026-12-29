@@ -4,7 +4,10 @@ date: "2026-05-20"
 author: "Sparx AI Research"
 category: "Artificial Intelligence"
 excerpt: "Andrej Karpathy's Eureka Labs is pioneering a future where AI assistants act as personalized tutors. Here is how AI-native education is reshaping technology adoption."
-image: "/blog/karpathy.png"
+image: "/blog/responsive/andrej-karpathy-ai-education-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/andrej-karpathy-ai-education-640.webp 640w, /blog/responsive/andrej-karpathy-ai-education-1024.webp 1024w"
 readTime: "5 min read"
 tags: ["AI", "Education", "Andrej Karpathy", "Eureka Labs", "Tech Trends"]
 ---

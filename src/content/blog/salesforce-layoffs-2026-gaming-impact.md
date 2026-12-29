@@ -4,7 +4,10 @@ date: "2026-06-09"
 author: "Sparx AI Research"
 category: "Technology"
 excerpt: "Salesforce layoffs are trending with 200+ searches and 100% growth. How do these cuts affect gaming investments, cloud gaming, and the broader tech sector? Full analysis."
-image: "/blog/salesforce_layoffs.webp"
+image: "/blog/responsive/salesforce-layoffs-2026-gaming-impact-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/salesforce-layoffs-2026-gaming-impact-640.webp 640w, /blog/responsive/salesforce-layoffs-2026-gaming-impact-1024.webp 1024w"
 readTime: "7 min read"
 tags: ["Salesforce layoffs 2026", "Salesforce layoffs impact", "tech layoffs June 2026", "Salesforce gaming division", "SaaS layoffs", "Marc Benioff layoffs announcement"]
 ---

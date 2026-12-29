@@ -4,7 +4,10 @@ date: "2026-05-20"
 author: "Sparx Media Lab"
 category: "Technology"
 excerpt: "With Plex adjusting the pricing of its legendary Lifetime Plex Pass, we evaluate the features, hardware transcoding benefits, and home theater alternatives."
-image: "/blog/plex_pass.png"
+image: "/blog/responsive/plex-pass-lifetime-price-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/plex-pass-lifetime-price-640.webp 640w, /blog/responsive/plex-pass-lifetime-price-1024.webp 1024w"
 readTime: "6 min read"
 tags: ["Plex", "Plex Pass", "Home Media", "Streaming", "Server"]
 ---

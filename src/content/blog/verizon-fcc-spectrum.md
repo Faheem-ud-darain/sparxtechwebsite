@@ -4,7 +4,10 @@ date: "2026-05-15"
 author: "Tech Strategy Team"
 category: "Technology"
 excerpt: "The FCC has officially greenlit Verizon's latest spectrum acquisition. Learn how this massive increase in bandwidth will impact 5G speeds, latency, and rural internet accessibility across the United States."
-image: "/blog/verizon.png"
+image: "/blog/responsive/verizon-fcc-spectrum-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/verizon-fcc-spectrum-640.webp 640w, /blog/responsive/verizon-fcc-spectrum-1024.webp 1024w"
 readTime: "8 min read"
 tags: ["Verizon", "FCC", "5G Spectrum", "Telecom News", "Connectivity"]
 ---

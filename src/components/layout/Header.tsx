@@ -6,13 +6,14 @@ import GooeyNav from './GooeyNav';
 import StaggeredMenu from './StaggeredMenu';
 import Dock from './Dock';
 import { SOCIAL_LINKS } from '@/data/constants';
-import { Home, Layers, Info, Briefcase, Users, Mail } from 'lucide-react';
+import { Home, Layers, Info, Briefcase, Users, Mail, BookOpen } from 'lucide-react';
 
 const navLinks = [
   { label: "Services", href: "/services", icon: <Layers size={20} /> },
   { label: "About", href: "/about", icon: <Info size={20} /> },
   { label: "Portfolio", href: "/portfolio", icon: <Briefcase size={20} /> },
   { label: "Team", href: "/team", icon: <Users size={20} /> },
+  { label: "Blog", href: "/blog", icon: <BookOpen size={20} /> },
 ];
 
 const Header = () => {
@@ -158,8 +159,7 @@ const Header = () => {
           isFixed={true}
           logoUrl={Logo}
           items={[
-            ...navLinks.map(l => ({ label: l.label, ariaLabel: `Go to ${l.label}`, link: l.href })),
-            { label: "Blog", ariaLabel: "Explore our Blog", link: "/blog" }
+            ...navLinks.map(l => ({ label: l.label, ariaLabel: `Go to ${l.label}`, link: l.href }))
           ]}
           socialItems={[
             { label: 'Instagram', link: SOCIAL_LINKS.instagram, icon: <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> },

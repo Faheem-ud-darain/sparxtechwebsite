@@ -24,7 +24,7 @@ const CookieConsent = () => {
   const handleDecline = () => {
     localStorage.setItem('cookie-consent', 'declined');
     setIsVisible(false);
-    // Optional: Clear any existing non-essential cookies here
+    document.cookie = "blog_interests=; Max-Age=0; path=/; SameSite=Lax";
   };
 
   return (
@@ -50,7 +50,7 @@ const CookieConsent = () => {
                   <h3 className="text-lg font-bold text-white tracking-tight">Cookie Settings</h3>
                 </div>
                 <button 
-                  onClick={() => setIsVisible(false)}
+                  onClick={() => setIsVisible(false)} aria-label="Dismiss cookie settings"
                   className="rounded-full p-1 text-gray-500 hover:bg-white/5 hover:text-white transition-colors"
                 >
                   <X className="h-4 w-4" />

@@ -1,7 +1,6 @@
 import { lazy } from 'react';
 import Hero from '@/components/sections/Hero';
 import { AnimatedContent } from '@/components/animations/AnimatedContent';
-import SEO from '@/components/SEO';
 import { LazySection } from '@/components/layout/LazySection';
 
 // Lazy load sections
@@ -17,7 +16,7 @@ const Footer = lazy(() => import('@/components/layout/Footer'));
 const Home = () => {
   return (
     <div className="relative min-h-screen text-white selection:bg-green-500/30">
-      <SEO />
+
       <main className="relative">
         <Hero />
         

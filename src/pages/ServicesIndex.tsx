@@ -6,7 +6,6 @@ import { AnimatedContent } from '@/components/animations/AnimatedContent';
 import BorderGlow from '@/components/animations/BorderGlow';
 import FloatingParticles from '@/components/animations/FloatingParticles';
 import AnimatedIcon from '@/components/animations/AnimatedIcon';
-import SEO from '@/components/SEO';
 import StarBorder from '@/components/animations/StarBorder';
 import { useEffect, useState } from 'react';
 
@@ -25,12 +24,7 @@ const ServicesIndex = () => {
 
   return (
     <div className="relative min-h-screen text-white selection:bg-green-500/30 overflow-hidden">
-      <SEO
-        title="Our Digital Services & Capabilities | SPARX Studioz"
-        description="Explore our complete suite of 20 specialized services including Web Development, UI/UX Design, Web Scraping, Digital Marketing, and Quality Assurance."
-        keywords="digital services, web development, software engineering, uiux design, social ads, ecommerce store management, sparx"
-        ogType="website"
-      />
+
 
       {/* Background elements */}
       <div className="absolute inset-0 grid-bg-fade pointer-events-none opacity-40" />
