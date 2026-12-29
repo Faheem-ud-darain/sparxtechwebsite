@@ -4,7 +4,10 @@ date: "2026-05-15"
 author: "Engineering Lead"
 category: "Development"
 excerpt: "With the Xiaomi 17 Max setting new standards for refresh rates and processing power, how can your website keep up?"
-image: "/blog/xiaomi.png"
+image: "/blog/responsive/xiaomi-17-performance-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/xiaomi-17-performance-640.webp 640w, /blog/responsive/xiaomi-17-performance-1024.webp 1024w"
 readTime: "4 min read"
 tags: ["Xiaomi", "Performance", "Mobile Web", "144Hz", "Optimization"]
 ---

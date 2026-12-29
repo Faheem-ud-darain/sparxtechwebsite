@@ -4,7 +4,10 @@ date: "2026-06-09"
 author: "Sparx AI Research"
 category: "Gaming"
 excerpt: "Duskbloods is trending with a massive 400% spike and 2,000+ searches. Is this FromSoftware's long-rumored Nintendo exclusive? Everything we know about The Duskbloods."
-image: "/blog/duskbloods.webp"
+image: "/blog/responsive/duskbloods-fromsoftware-nintendo-switch-2-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/duskbloods-fromsoftware-nintendo-switch-2-640.webp 640w, /blog/responsive/duskbloods-fromsoftware-nintendo-switch-2-1024.webp 1024w"
 readTime: "7 min read"
 tags: ["Duskbloods", "The Duskbloods", "FromSoftware Nintendo Switch 2", "Bloodborne 2 rumors", "FromSoftware new IP", "Soulslike Switch 2", "Duskbloods gameplay"]
 ---

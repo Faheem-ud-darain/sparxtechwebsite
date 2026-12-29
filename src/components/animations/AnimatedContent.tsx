@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { m, useInView } from 'framer-motion';
+import { m, useInView, useReducedMotion } from 'framer-motion';
 
 interface AnimatedContentProps {
   children: React.ReactNode;
@@ -14,25 +14,17 @@ export const AnimatedContent: React.FC<AnimatedContentProps> = ({
   delay = 0,
   direction = 'up'
 }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-10% 0px" });
 
-  const getVariants = () => {
-    switch(direction) {
-      case 'up': return { hidden: { y: 60, opacity: 0, scale: 0.9 }, visible: { y: 0, opacity: 1, scale: 1 } };
-      case 'down': return { hidden: { y: -60, opacity: 0, scale: 0.9 }, visible: { y: 0, opacity: 1, scale: 1 } };
-      case 'left': return { hidden: { x: 60, opacity: 0, scale: 0.9 }, visible: { x: 0, opacity: 1, scale: 1 } };
-      case 'right': return { hidden: { x: -60, opacity: 0, scale: 0.9 }, visible: { x: 0, opacity: 1, scale: 1 } };
-    }
-  };
-
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.1 });
+  const reduced = useReducedMotion();
+  const offset = direction === 'up' ? {y: 12} : direction === 'down' ? {y:-12} : direction === 'left' ? {x:12} : {x:-12};
   return (
     <m.div
       ref={ref}
-      variants={getVariants()}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      transition={{ duration: 0.8, delay: delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={false}
+      animate={inView || reduced ? {x:0,y:0,opacity:1} : {...offset,opacity:1}}
+      transition={{ duration: 0.5, delay: inView ? Math.min(delay,0.15) : 0 }}
       className={className}
     >
       {children}

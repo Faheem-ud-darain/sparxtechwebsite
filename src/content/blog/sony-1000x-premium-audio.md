@@ -4,7 +4,10 @@ date: "2026-05-20"
 author: "Sparx Review Team"
 category: "Technology"
 excerpt: "Sony's 1000X series has dominated noise-canceling audio for years. We analyze the latest specs, noise cancellation tech, and sound enhancements."
-image: "/blog/sony_1000x.png"
+image: "/blog/responsive/sony-1000x-premium-audio-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/sony-1000x-premium-audio-640.webp 640w, /blog/responsive/sony-1000x-premium-audio-1024.webp 1024w"
 readTime: "5 min read"
 tags: ["Sony", "Sony 1000X", "Audio", "Noise Cancellation", "Gadgets"]
 ---

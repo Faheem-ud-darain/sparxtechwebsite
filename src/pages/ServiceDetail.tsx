@@ -1,11 +1,12 @@
 import { useParams, Link } from 'react-router-dom';
 import { useMemo, useEffect, useState } from 'react';
+import { mockProjects } from '@/data/mockProjects';
+import { SERVICE_GUIDES } from '@/data/serviceGuides';
 import { SERVICES_DETAIL } from '@/data/servicesData';
 import Footer from '@/components/layout/Footer';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, MessageSquare, Plus, Minus, CheckCircle, Cpu, ShieldAlert } from 'lucide-react';
 import { AnimatedContent } from '@/components/animations/AnimatedContent';
-import SEO from '@/components/SEO';
 import StarBorder from '@/components/animations/StarBorder';
 import BorderGlow from '@/components/animations/BorderGlow';
 import FloatingParticles from '@/components/animations/FloatingParticles';
@@ -16,7 +17,7 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
   return (
     <div className="border-b border-white/10 py-5">
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen}
         className="w-full flex justify-between items-center text-left text-white hover:text-green-400 transition-colors py-2 focus:outline-none"
       >
         <span className="text-base sm:text-lg font-semibold pr-4">{question}</span>
@@ -72,17 +73,27 @@ const ServiceDetail = () => {
     );
   }
 
+  const guide = SERVICE_GUIDES[service.slug];
+  const projectCategories: Record<string, string[]> = {
+    'ui-ux-designing': ['Web Development','Custom Software Development'],
+    'web-development': ['Web Development','Custom Software Development'],
+    'wordpress-development': ['Web Development'],
+    'smm': ['Social Media Advertising','Social Media Management'],
+    'social-media-management': ['Social Media Management','Content Creation'],
+    'graphics-designing': ['Graphics Design'],
+    'online-shops': ['E-Commerce Development'],
+    'digital-marketing': ['Social Media Advertising','E-Commerce Development'],
+    'custom-app-development': ['Custom Software Development','Artificial Intelligence'],
+    'product-photography': ['E-Commerce Development'],
+  };
+  const projects = mockProjects.filter(p => projectCategories[service.slug]?.includes(p.category)).slice(0, 3);
+
   // Pre-fill the contact form message based on service
   const contactMessage = `Hi SPARX! I'm interested in your "${service.title}" service (${service.primaryKeyword}). Could you please share how we can get started?`;
 
   return (
     <div className="relative min-h-screen text-white selection:bg-green-500/30 overflow-hidden">
-      <SEO
-        title={service.metaTitle}
-        description={service.metaDescription}
-        keywords={[service.primaryKeyword, ...service.secondaryKeywords].join(', ')}
-        ogType="website"
-      />
+
 
       {/* Background elements */}
       <div className="absolute inset-0 grid-bg-fade pointer-events-none opacity-40" />
@@ -94,7 +105,7 @@ const ServiceDetail = () => {
         <div className="max-w-6xl mx-auto">
           {/* Back Button */}
           <Link
-            to="/#services"
+            to="/services"
             className="inline-flex items-center gap-2 text-gray-500 hover:text-green-500 transition-colors mb-10 group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
@@ -139,22 +150,7 @@ const ServiceDetail = () => {
                     Key Benefits & Deliverables
                   </h3>
                   <ul className="space-y-4">
-                    <li className="flex items-start gap-3 text-gray-400">
-                      <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                      <span><strong>SEO-Optimized Setup:</strong> Tailored architectures built to satisfy search bots and human visitors.</span>
-                    </li>
-                    <li className="flex items-start gap-3 text-gray-400">
-                      <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                      <span><strong>High-Performance Delivery:</strong> Supercharged load speeds and lightweight code implementation.</span>
-                    </li>
-                    <li className="flex items-start gap-3 text-gray-400">
-                      <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                      <span><strong>Scalable Structures:</strong> Modular components designed to adapt to your future operational expansion.</span>
-                    </li>
-                    <li className="flex items-start gap-3 text-gray-400">
-                      <CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                      <span><strong>Continuous Support:</strong> Dedicated assistance and performance monitoring to guarantee uptime.</span>
-                    </li>
+                    {guide?.deliverables.map(item => <li key={item} className="flex items-start gap-3 text-gray-400"><CheckCircle className="w-5 h-5 text-green-500 shrink-0 mt-0.5" /><span>{item}</span></li>)}
                   </ul>
                 </div>
               </AnimatedContent>
@@ -173,27 +169,9 @@ const ServiceDetail = () => {
                   glowIntensity={0.6}
                 >
                   <div className="p-6 sm:p-8 relative z-10">
-                    <h3 className="text-lg font-bold uppercase tracking-wider text-green-400 mb-6">
-                      Target Keywords
-                    </h3>
-                    <div className="space-y-4">
-                      <div>
-                        <span className="text-xs text-gray-500 block uppercase mb-1.5 tracking-widest font-mono">Primary Keyword</span>
-                        <div className="px-3.5 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-white font-medium text-sm inline-block">
-                          {service.primaryKeyword}
-                        </div>
-                      </div>
-                      <div>
-                        <span className="text-xs text-gray-500 block uppercase mb-1.5 tracking-widest font-mono">Secondary Focus</span>
-                        <div className="flex flex-wrap gap-2">
-                          {service.secondaryKeywords.map((kw, i) => (
-                            <span key={i} className="px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/5 text-gray-300 text-xs font-medium">
-                              {kw}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                    <h2 className="text-lg font-bold text-green-400 mb-4">Project scope & pricing</h2>
+                    <p className="text-gray-300 leading-relaxed">{guide?.quote}</p>
+                    <p className="text-gray-400 mt-4 text-sm">Request a tailored quotation with your goals and requirements.</p>
                   </div>
                 </BorderGlow>
               </AnimatedContent>
@@ -219,6 +197,14 @@ const ServiceDetail = () => {
             </div>
           </div>
 
+          <section className="mb-16 space-y-5">
+            <h2 className="text-2xl font-bold">How we work</h2>
+            <p className="text-gray-400 leading-relaxed max-w-3xl">{guide?.process}</p>
+            <h2 className="text-2xl font-bold pt-5">Related services</h2>
+            <div className="flex flex-wrap gap-3">{guide?.related.map(slug => <Link key={slug} to={'/services/' + slug} className="text-green-400 border border-white/10 rounded-xl px-4 py-3 hover:border-green-500">{SERVICES_DETAIL[slug]?.title}</Link>)}</div>
+            {projects.length > 0 && <><h2 className="text-2xl font-bold pt-5">Examples from our portfolio</h2><div className="grid gap-3 sm:grid-cols-3">{projects.map(p => <Link key={p._id} to={'/project/' + p.slug.current} className="text-green-400 border border-white/10 rounded-xl px-4 py-3 hover:border-green-500">{p.title}</Link>)}</div></>}
+            <Link to="/portfolio" className="inline-block text-green-400 hover:underline">Explore our project portfolio →</Link>
+          </section>
           {/* FAQ Accordion Section */}
           <section className="mb-24 pt-12 border-t border-white/5">
             <AnimatedContent direction="up">
@@ -226,9 +212,9 @@ const ServiceDetail = () => {
                 Frequently Asked Questions
               </h2>
               <div className="max-w-4xl space-y-2">
-                {service.faqs.map((faq, index) => (
-                  <FAQItem key={index} question={faq.question} answer={faq.answer} />
-                ))}
+                <FAQItem question={`What is included in ${service.title}?`} answer={guide?.deliverables.join('; ') || 'Scope is agreed before work begins.'} />
+                <FAQItem question="How is the project priced?" answer={guide?.quote || 'Pricing depends on your requirements.'} />
+                <FAQItem question="How does the project begin?" answer={guide?.process || 'We start by discussing your requirements.'} />
               </div>
             </AnimatedContent>
           </section>

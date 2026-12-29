@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import SEO from '@/components/SEO';
 import { AnimatedContent } from '@/components/animations/AnimatedContent';
 
 const NotFound = () => {
   return (
     <div className="relative min-h-screen bg-[#030303] flex items-center justify-center overflow-hidden px-4">
-      <SEO title="404 - Page Not Found" description="The page you are looking for does not exist." />
+
       
       {/* Background elements */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-green-500/10 blur-[120px] rounded-full pointer-events-none" />

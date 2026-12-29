@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { HashLink } from 'react-router-hash-link';
 import Footer from '@/components/layout/Footer';
 import { AnimatedContent } from '@/components/animations/AnimatedContent';
+import { SERVICES_DETAIL } from '@/data/servicesData';
 import { mockProjects } from '@/data/mockProjects';
 import AdsInsightsCharts from '@/components/portfolio/AdsInsightsCharts';
 
@@ -39,13 +40,30 @@ const renderPortableText = (blocks: any[] | undefined) => {
   });
 };
 
-import SEO from '@/components/SEO';
 
 const CaseStudy = () => {
   const { slug } = useParams<{ slug: string }>();
   const activeProject = mockProjects.find(p => p.slug.current === slug);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   
+  useEffect(() => {
+    if (!selectedImage) return;
+    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setSelectedImage(null); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [selectedImage]);
+  const relatedMap: Record<string, string[]> = {
+    'Social Media Advertising': ['smm','digital-marketing'],
+    'Social Media Management': ['social-media-management','smm'],
+    'Graphics Design': ['graphics-designing','social-media-management'],
+    'Web Development': ['web-development','ui-ux-designing'],
+    'E-Commerce Development': ['online-shops','digital-marketing'],
+    'Custom Software Development': ['custom-app-development','quality-assurance'],
+    'Artificial Intelligence': ['custom-app-development','consulting-services'],
+    'Content Creation': ['content-writing','social-media-management'],
+    'Video Editing': ['social-media-management','digital-marketing'],
+  };
+  const relatedServices = activeProject ? relatedMap[activeProject.category] || [] : [];
   const activeFolder = activeProject ? folderMapping[activeProject.slug.current] : null;
   const projectImages = activeFolder 
     ? Object.keys(galleryGlob)
@@ -55,11 +73,7 @@ const CaseStudy = () => {
   
   return (
     <div className="bg-[#030303] min-h-screen text-white selection:bg-green-500/30">
-      <SEO 
-        title={activeProject ? `${activeProject.title} Case Study` : 'Project Not Found'}
-        description={activeProject ? activeProject.title : 'Explore our detailed case studies.'}
-        ogImage={activeProject?.image || activeProject?.image3D}
-      />
+
       
       {/* Background Decor */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -102,7 +116,7 @@ const CaseStudy = () => {
               <div className="lg:col-span-4 lg:text-right">
                 <AnimatedContent direction="up" delay={0.2}>
                   <p className="text-gray-400 text-lg leading-relaxed max-w-sm lg:ml-auto">
-                    A deep dive into how we transformed vision into a high-performance digital reality.
+                    {activeProject.slug.current.includes('-demo') ? 'An interactive demonstration of our development capabilities.' : 'Explore the project requirements, approach and deliverables.'}
                   </p>
                 </AnimatedContent>
               </div>
@@ -199,7 +213,7 @@ const CaseStudy = () => {
                   <div className="p-8 rounded-3xl bg-gradient-to-br from-green-500/10 to-transparent border border-green-500/20">
                     <h3 className="text-sm font-bold text-green-400 uppercase tracking-widest mb-4">The Impact</h3>
                     <p className="text-gray-300 leading-relaxed">
-                      Optimized for speed, accessibility, and high conversion, this project delivered a 40% increase in user engagement.
+                      Review the project scope, solution and available deliverables below. Results depend on project context; no universal performance improvement is assumed.
                     </p>
                   </div>
                 </AnimatedContent>
@@ -323,24 +337,29 @@ const CaseStudy = () => {
                   </h2>
                   <div className="columns-1 sm:columns-2 md:columns-3 gap-6 space-y-6">
                     {projectImages.map((src, i) => (
-                      <div 
+                      <button type="button"
                         key={i} 
                         onClick={() => setSelectedImage(src)}
+                        aria-label={`Open ${activeProject.title} deliverable ${i + 1}`}
                         className="break-inside-avoid rounded-2xl overflow-hidden border border-white/[0.08] hover:border-green-500/30 transition-all duration-300 group cursor-pointer bg-white/[0.02] shadow-lg"
                       >
                         <img 
                           src={src} 
-                          alt={`Deliverable ${i + 1}`} 
+                          alt={`${activeProject.title} – deliverable ${i + 1}`}
                           className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500" 
                           loading="lazy"
                         />
-                      </div>
+                      </button>
                     ))}
                   </div>
                 </section>
               </AnimatedContent>
             )}
 
+            <section className="mt-20">
+              <h2 className="text-2xl font-bold mb-5">Related services</h2>
+              <div className="flex flex-wrap gap-4">{relatedServices.map(slug => <Link key={slug} to={'/services/' + slug} className="text-green-400 border border-white/10 rounded-xl px-4 py-3 hover:border-green-500">{SERVICES_DETAIL[slug]?.title}</Link>)}</div>
+            </section>
             {/* Next Project Link */}
             <AnimatedContent direction="up" delay={0.6}>
               <div className="mt-32 pt-20 border-t border-white/[0.06] flex justify-center">
@@ -373,12 +392,13 @@ const CaseStudy = () => {
       {/* Lightbox Modal */}
       {selectedImage && (
         <div 
+          role="dialog" aria-modal="true" aria-label="Project image preview"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 transition-all duration-300 animate-in fade-in"
           onClick={() => setSelectedImage(null)}
         >
           <button 
             className="absolute top-6 right-6 text-white/60 hover:text-white cursor-pointer transition-colors p-2 rounded-full bg-white/5 border border-white/10"
-            aria-label="Close lightbox"
+            aria-label="Close lightbox" autoFocus onClick={() => setSelectedImage(null)}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>

@@ -4,7 +4,10 @@ date: "2026-06-09"
 author: "Sparx AI Research"
 category: "Gaming"
 excerpt: "The Ocarina of Time remake is trending with a massive 1,000% surge after the Nintendo Direct. Here's everything we know about the potential Switch 2 release, leaked features, and why fans are going wild."
-image: "/blog/ocarina_of_time_remake.webp"
+image: "/blog/responsive/ocarina-of-time-remake-nintendo-switch-2-trending-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/ocarina-of-time-remake-nintendo-switch-2-trending-640.webp 640w, /blog/responsive/ocarina-of-time-remake-nintendo-switch-2-trending-1024.webp 1024w"
 readTime: "6 min read"
 tags: ["Ocarina of Time remake", "Ocarina of Time Nintendo Switch 2", "Zelda remake 2026", "Nintendo Switch 2 games", "Ocarina of Time remastered", "Zelda 25th anniversary", "Nintendo Direct predictions"]
 ---

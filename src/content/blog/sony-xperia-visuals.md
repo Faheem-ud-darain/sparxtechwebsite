@@ -4,7 +4,10 @@ date: "2026-05-15"
 author: "Creative Tech Lab"
 category: "Design"
 excerpt: "As mobile hardware like the Sony Xperia 1 VIII pushes the boundaries of photography, web designers must adapt to a high-fidelity visual future."
-image: "/blog/sony.png"
+image: "/blog/responsive/sony-xperia-visuals-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/sony-xperia-visuals-640.webp 640w, /blog/responsive/sony-xperia-visuals-1024.webp 1024w"
 readTime: "5 min read"
 tags: ["Sony", "Mobile Design", "Camera Tech", "UX", "Visuals"]
 ---

@@ -4,7 +4,10 @@ date: "2026-05-15"
 author: "AI Research Desk"
 category: "AI & Software"
 excerpt: "Microsoft's decision to discontinue Claude Code licenses for enterprise users has sent shockwaves through the dev community. We explore the reasons behind this shift and the best alternatives for AI-driven development."
-image: "/blog/microsoft-ai.png"
+image: "/blog/responsive/microsoft-claude-ai-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/microsoft-claude-ai-640.webp 640w, /blog/responsive/microsoft-claude-ai-1024.webp 1024w"
 readTime: "7 min read"
 tags: ["Microsoft", "Claude AI", "Anthropic", "Software Development", "AI Licenses"]
 ---

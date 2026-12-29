@@ -1,12 +1,12 @@
 import { useParams, Link } from 'react-router-dom';
 import { useMemo, useEffect, useState } from 'react';
 import Footer from '@/components/layout/Footer';
-import { getPostBySlug, trackInterest } from '@/lib/blog';
+import { getPostBySlug, getPosts, trackInterest } from '@/lib/blog';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import { ArrowLeft, Calendar, Clock, User, Share2, MessageSquare, ArrowRight } from 'lucide-react';
 import { AnimatedContent } from '@/components/animations/AnimatedContent';
-import SEO from '@/components/SEO';
+import { SERVICES_DETAIL } from '@/data/servicesData';
 import StarBorder from '@/components/animations/StarBorder';
 
 const BlogPost = () => {
@@ -48,16 +48,7 @@ const BlogPost = () => {
 
   return (
     <div className="relative min-h-screen text-white selection:bg-green-500/30">
-      <SEO 
-        title={post.title} 
-        seoTitle={post.seoTitle}
-        description={post.excerpt}
-        keywords={post.tags.join(', ')}
-        ogImage={post.image}
-        imageAlt={post.imageAlt}
-        article={{ author: post.author, date: post.date, type: post.articleType }}
-        ogType="article"
-      />
+
 
       {/* Reading Progress Bar */}
       <motion.div
@@ -90,7 +81,7 @@ const BlogPost = () => {
                       <User className="w-5 h-5 text-green-500" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-white uppercase tracking-wider">{post.author}</div>
+                      <Link to={/Jadoon/i.test(post.author) ? "/team" : "/about"} className="text-xs font-bold text-white uppercase tracking-wider hover:text-green-400">{post.author}</Link>
                       <div className="text-[10px] text-gray-500">Author</div>
                     </div>
                   </div>
@@ -102,7 +93,7 @@ const BlogPost = () => {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <button onClick={handleShare} className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 transition-all relative">
+                  <button aria-label="Share article" onClick={handleShare} className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 transition-all relative">
                     <Share2 className="w-4 h-4 text-gray-400" />
                     {copied && <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-[9px] bg-green-500 text-black px-2 py-1 rounded">Copied!</span>}
                   </button>
@@ -115,7 +106,9 @@ const BlogPost = () => {
           <AnimatedContent direction="up" delay={0.1} className="mb-16">
             <div className="rounded-3xl overflow-hidden border border-white/10 aspect-video relative group">
               <img 
-                src={post.image} 
+                src={post.image}
+                srcSet={post.imageSrcSet}
+                sizes="(max-width: 768px) 100vw, 896px"
                 alt={post.imageAlt || post.title}
                 width={post.imageWidth}
                 height={post.imageHeight}
@@ -153,7 +146,7 @@ const BlogPost = () => {
                           <iframe
                             src={`https://www.instagram.com/reel/${reelId}/embed`}
                             className="w-full h-full border-0 absolute inset-0"
-                            scrolling="no"
+                            scrolling="no" loading="lazy" title="Instagram reel referenced in this article"
                             allowTransparency={true}
                           />
                         </div>
@@ -168,6 +161,26 @@ const BlogPost = () => {
             </ReactMarkdown>
           </div>
 
+          <section className="mb-12 space-y-5">
+            <h2 className="text-2xl font-bold">Related reading</h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {getPosts().filter(p => p.slug !== post.slug && p.category === post.category).slice(0, 4).map(p => <Link key={p.slug} to={'/blog/' + p.slug} className="rounded-xl p-4 border border-white/10 text-green-400 hover:border-green-500">{p.title}</Link>)}
+            </div>
+            <Link to="/blog" className="inline-block text-green-400 hover:underline">Explore all articles →</Link>
+            {(() => {
+              const categoryServices: Record<string,string[]> = {
+                'Design': ['ui-ux-designing','graphics-designing'],
+                'Development': ['web-development','custom-app-development'],
+                'AI & Software': ['custom-app-development','consulting-services'],
+                'Artificial Intelligence': ['custom-app-development','consulting-services'],
+                'Marketing': ['digital-marketing','seo'],
+                'Strategy': ['consulting-services','digital-marketing'],
+                'Cybersecurity': ['quality-assurance','web-management'],
+                'Troubleshooting': ['web-management','quality-assurance']
+              };
+              return categoryServices[post.category]?.length ? <div><h2 className="text-xl font-bold mt-6 mb-3">Explore relevant services</h2><div className="flex flex-wrap gap-3">{categoryServices[post.category].map(slug => <Link key={slug} to={'/services/' + slug} className="text-green-400 hover:underline">{SERVICES_DETAIL[slug].title}</Link>)}</div></div> : null;
+            })()}
+          </section>
           {/* CTA Box - Monetization B */}
           <AnimatedContent direction="up">
             <div className="p-8 sm:p-12 rounded-[2.5rem] bg-gradient-to-br from-green-500/20 via-white/[0.02] to-transparent border border-green-500/20 relative overflow-hidden group">

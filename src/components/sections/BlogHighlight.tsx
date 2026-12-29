@@ -88,7 +88,9 @@ const BlogHighlight = () => {
                       {/* Image */}
                       <div className="relative aspect-[16/10] overflow-hidden">
                         <img 
-                          src={post.image} 
+                          src={post.image}
+                srcSet={post.imageSrcSet}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           alt={post.imageAlt || post.title}
                           width={post.imageWidth || 600}
                           height={post.imageHeight || 375}

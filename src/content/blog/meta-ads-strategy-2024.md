@@ -4,7 +4,10 @@ date: "2024-05-10"
 author: "Zain Jadoon"
 category: "Marketing"
 excerpt: "Stop wasting your budget. Learn the precision targeting strategies we use at Sparx to deliver 5x ROAS for our global clients."
-image: "/blog/kingdom-watch-company.webp"
+image: "/blog/responsive/meta-ads-strategy-2024-1200.webp"
+imageWidth: 1200
+imageHeight: 1127
+imageSrcSet: "/blog/responsive/meta-ads-strategy-2024-640.webp 640w, /blog/responsive/meta-ads-strategy-2024-1200.webp 1200w"
 readTime: "7 min"
 tags: ["Meta Ads", "ROI", "Growth"]
 ---

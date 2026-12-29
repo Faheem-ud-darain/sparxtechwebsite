@@ -64,7 +64,7 @@ Whether you are building a SaaS platform, a mobile application, or a high-conver
     metaDescription: "Extract valuable data from websites efficiently and accurately. Custom web scraping solutions for business intelligence. Contact us.",
     h1: "Web Scraping Services – Turn Website Data into Insights",
     h2s: ["How Our Web Scraping Works", "Use Cases: E‑commerce, Real Estate, Lead Gen", "Pricing & Delivery", "FAQ"],
-    longDescription: `At SPARX, our web scraping services empower businesses to unlock hidden potential by turning raw web data into actionable market intelligence. Extracting web data accurately and at scale requires sophisticated technology to bypass anti-scraping blockers, solve captchas, and structure unstructured web pages. Our custom web data extraction systems are built to run autonomously, safely, and cleanly.
+    longDescription: `At SPARX, our web scraping services empower businesses to unlock hidden potential by turning raw web data into actionable market intelligence. Extracting web data accurately and at scale requires a clear, authorized access method and careful structuring of unstructured web pages. Our custom web data extraction systems are built to run autonomously, safely, and cleanly.
 
 We construct custom APIs, schedule automated scrapers, and build robust databases populated with verified information. From price monitoring and product lists to property listings and lead generation databases, we ensure the data you receive is clean, deduplicated, and formatted precisely to your requirements (JSON, CSV, SQL).`,
     techStack: ["Python", "Scrapy", "Selenium", "BeautifulSoup", "Puppeteer", "Node.js", "Docker"],
@@ -75,7 +75,7 @@ We construct custom APIs, schedule automated scrapers, and build robust database
       },
       {
         question: "Can you extract product data from ecommerce websites at scale?",
-        answer: "Yes, our scrapers can process millions of product listings, capturing details like titles, SKUs, pricing, images, attributes, and user reviews. We build parallelized scraping nodes that rotate residential proxies to scrape safely and bypass rate limitations."
+        answer: "Yes, our scrapers can process millions of product listings, capturing details like titles, SKUs, pricing, images, attributes, and user reviews. We design extraction workflows around permitted access and agreed rate limits."
       },
       {
         question: "What is a custom web scraping API?",
@@ -511,11 +511,11 @@ From clear website landing pages and educational blog posts to detailed product 
     title: "Academic Writing",
     primaryKeyword: "academic writing services",
     secondaryKeywords: ["thesis writing", "paper writing", "assignment writing", "professional academic help"],
-    metaTitle: "Academic Writing Services | Thesis, Paper & Assignments | SPARX",
-    metaDescription: "Thesis, paper & assignment writing by professionals. Plagiarism‑free, on‑time delivery. Get expert academic help now.",
-    h1: "Academic Writing – Expert Help for Thesis, Papers & Assignments",
+    metaTitle: "Academic Editing & Research Support | SPARX",
+    metaDescription: "Academic editing, research organization and citation guidance for author-written work. Discuss your document and requirements.",
+    h1: "Academic Editing & Research Support",
     h2s: ["Our Services (Thesis, Research Papers, Essays)", "Quality Guarantee", "Pricing & Deadlines"],
-    longDescription: `Navigating academic requirements can be challenging. Our professional academic writing support services provide expert guidance on structuring, research methodologies, references, and editing. We help students and researchers compile research papers, theses, assignments, and essays that meet rigorous standards.
+    longDescription: `Navigating academic requirements can be challenging. Our professional academic writing support services provide expert guidance on structuring, research methodologies, references, and editing. We help students and researchers improve their own research papers, theses, and essays through feedback and language editing. Authors remain responsible for their work and institutional rules.
 
 Every document goes through strict quality checks, including comprehensive plagiarism screening and layout alignment (APA, Harvard, Chicago, IEEE). We help you organize your ideas, present data clearly, and write with academic precision, delivering projects on schedule.`,
     techStack: ["Mendeley", "Zotero", "Turnitin", "MS Word", "LaTeX", "EndNote"],
@@ -526,7 +526,7 @@ Every document goes through strict quality checks, including comprehensive plagi
       },
       {
         question: "Is your research paper writing service plagiarism-free?",
-        answer: "Yes, we guarantee original content. Every document is written from scratch, supported by credible citations, and run through Turnitin to verify its originality before delivery."
+        answer: "We review author-written work for clarity and citation consistency. The author remains responsible for originality and their institution’s academic integrity requirements."
       },
       {
         question: "Can I get help with university assignments online?",

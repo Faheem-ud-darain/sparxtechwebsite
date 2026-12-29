@@ -4,7 +4,10 @@ date: "2026-05-20"
 author: "Sparx Science Team"
 category: "Science"
 excerpt: "Is antigravity possible? We dive into quantum mechanics, general relativity, and the engineering breakthroughs attempting to bend gravity."
-image: "/blog/antigravity.png"
+image: "/blog/responsive/antigravity-physics-frontiers-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/antigravity-physics-frontiers-640.webp 640w, /blog/responsive/antigravity-physics-frontiers-1024.webp 1024w"
 readTime: "6 min read"
 tags: ["Physics", "Quantum Mechanics", "Antigravity", "Space Exploration", "Deep Tech"]
 ---

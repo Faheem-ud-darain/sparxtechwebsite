@@ -1,6 +1,6 @@
 import React from 'react';
 import { m } from 'framer-motion';
-import { useContactForm } from '@/hooks/useContactForm';
+import { useContactForm, contactEndpoint } from '@/hooks/useContactForm';
 import { CONTACT_INFO, SOCIAL_LINKS } from '@/data/constants';
 
 import { AnimatedContent } from '@/components/animations/AnimatedContent';
@@ -103,7 +103,7 @@ const Footer = () => {
                 </h2>
                 <p className="text-gray-500 mt-6 text-lg max-w-md leading-relaxed">
                   Have a project in mind? We'd love to hear about it. Drop us a message 
-                  and we'll get back to you within 24 hours.
+                  and we’ll get back to you as soon as possible.
                 </p>
               </AnimatedContent>
 
@@ -149,6 +149,7 @@ const Footer = () => {
                     <div>
                       <p className="text-xs text-gray-500 uppercase tracking-wider">Office</p>
                       <p className="text-white text-sm leading-relaxed">{CONTACT_INFO.address}</p>
+                      <a className="text-green-400 text-sm hover:underline" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_INFO.address)}`} target="_blank" rel="noopener noreferrer">Find office address on Maps</a>
                     </div>
                   </div>
                 </div>
@@ -201,11 +202,13 @@ const Footer = () => {
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.2 + i * 0.1 }}
                           >
-                            <label className="block text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold mb-2 ml-1">{field.label}</label>
+                            <label htmlFor={`contact-${field.name}`} className="block text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold mb-2 ml-1">{field.label}</label>
                             <div className="relative group/input">
                               <input
                                 type={field.type}
                                 name={field.name}
+                                id={`contact-${field.name}`}
+                                autoComplete={field.name === "email" ? "email" : "name"}
                                 placeholder={field.placeholder}
                                 value={(formData as any)[field.name]}
                                 onChange={handleChange}
@@ -222,10 +225,11 @@ const Footer = () => {
                           whileInView={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.4 }}
                         >
-                          <label className="block text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold mb-2 ml-1">Your Message</label>
+                          <label htmlFor="contact-message" className="block text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold mb-2 ml-1">Your Message</label>
                           <div className="relative group/input">
                             <textarea
                               name="message"
+                              id="contact-message"
                               placeholder="Tell us about your vision..."
                               rows={4}
                               value={formData.message}
@@ -237,11 +241,12 @@ const Footer = () => {
                           </div>
                         </m.div>
 
+                        {status === 'handoff' && <p role="status" className="text-green-400 text-sm">Your email draft is ready. Please send it using your email app; your enquiry has not yet been submitted.</p>}
                         {status === 'error' && errorMessage && (
                           <m.p 
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: 'auto' }}
-                            className="text-red-400 text-sm font-medium"
+                            role="alert" className="text-red-400 text-sm font-medium"
                           >
                             {errorMessage}
                           </m.p>
@@ -265,7 +270,7 @@ const Footer = () => {
                               </>
                             ) : (
                               <>
-                                Launch Project
+                                {contactEndpoint ? "Send enquiry" : "Open email draft"}
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><path d="m9 18 6-6-6-6"/></svg>
                               </>
                             )}

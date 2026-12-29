@@ -4,7 +4,10 @@ date: "2026-05-15"
 author: "Design Principal"
 category: "Strategy"
 excerpt: "The iPhone remains the gold standard for high-end digital consumers. Here's how to strategize your digital product for the Apple ecosystem."
-image: "/blog/iphone.png"
+image: "/blog/responsive/iphone-ecosystem-strategy-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/iphone-ecosystem-strategy-640.webp 640w, /blog/responsive/iphone-ecosystem-strategy-1024.webp 1024w"
 readTime: "7 min read"
 tags: ["iPhone", "Apple", "Digital Strategy", "Premium Branding", "iOS"]
 ---

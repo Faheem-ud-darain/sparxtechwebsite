@@ -2,11 +2,13 @@ export interface BlogPost {
   slug: string;
   seoTitle?: string;
   imageAlt?: string;
+  imageSrcSet?: string;
   imageWidth?: number;
   imageHeight?: number;
   articleType?: "NewsArticle" | "BlogPosting";
   title: string;
   date: string;
+  modified?: string;
   author: string;
   category: string;
   excerpt: string;
@@ -62,17 +64,19 @@ export const getPosts = (): BlogPost[] => {
       title: data.title || slug,
       seoTitle: data.seoTitle,
       imageAlt: data.imageAlt,
+      imageSrcSet: data.imageSrcSet,
       imageWidth: Number(data.imageWidth) || undefined,
       imageHeight: Number(data.imageHeight) || undefined,
       articleType: data.articleType === 'NewsArticle' ? 'NewsArticle' : 'BlogPosting',
       date: data.date || '',
+      modified: data.modified || undefined,
       author: data.author || '',
       category: data.category || 'General',
       excerpt: data.excerpt || '',
       image: data.image || '',
       readTime: data.readTime || '',
       tags: data.tags || [],
-      content: content.trim()
+      content: content.trim().replace(/^# (.+)$/gm, '## $1')
     };
   }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 };
@@ -101,8 +105,8 @@ export const getCookie = (name: string): string => {
 };
 
 export const trackInterest = (category: string) => {
-  const existing = getCookie('blog_interests');
-  const interests = existing ? JSON.parse(existing) : [];
+  if (typeof window === 'undefined' || localStorage.getItem('cookie-consent') !== 'accepted') return;
+  const interests = getInterestedCategories();
   interests.push(category);
   // Keep last 10 interests
   const latest = interests.slice(-10);
@@ -110,6 +114,6 @@ export const trackInterest = (category: string) => {
 };
 
 export const getInterestedCategories = (): string[] => {
-  const existing = getCookie('blog_interests');
-  return existing ? JSON.parse(existing) : [];
+  if (typeof window === 'undefined' || localStorage.getItem('cookie-consent') !== 'accepted') return [];
+  try { const value: unknown = JSON.parse(getCookie('blog_interests') || '[]'); return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : []; } catch { return []; }
 };

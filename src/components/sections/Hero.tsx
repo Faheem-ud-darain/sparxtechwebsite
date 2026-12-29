@@ -5,7 +5,6 @@ import { AnimatedContent } from '@/components/animations/AnimatedContent';
 import { Suspense, lazy } from 'react';
 const Orb = lazy(() => import('@/components/animations/Orb'));
 import FloatingParticles from '@/components/animations/FloatingParticles';
-import SplitText from '@/components/animations/SplitText';
 import StarBorder from '@/components/animations/StarBorder';
 import TechPattern from '@/components/animations/TechPattern';
 import { STATS } from '@/data/constants';
@@ -92,17 +91,9 @@ const Hero = () => {
 
           {/* Heading */}
           <div className="mb-8 pointer-events-auto">
-            <SplitText
-              className="text-4xl xs:text-5xl md:text-7xl lg:text-[5.5rem] font-black leading-[1] tracking-tight text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
-              delay={35}
-              entryDelay={0.1}
-              duration={0.8}
-              splitType="chars"
-              tag="h1"
-              textAlign="center"
-            >
-              Technology That Sparks Tomorrow
-            </SplitText>
+            <h1 className="text-4xl xs:text-5xl md:text-7xl lg:text-[5rem] font-black leading-[1.05] tracking-tight text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+              Software Development &amp; Digital Marketing
+            </h1>
             
             {/* Visual accent line */}
             <m.div 
@@ -117,9 +108,9 @@ const Hero = () => {
           <AnimatedContent direction="up" delay={0.15} className="pointer-events-auto">
             <div className="mt-4 flex flex-col items-center gap-6 max-w-2xl mx-auto">
               <p className="text-base sm:text-lg md:text-xl text-gray-400 leading-relaxed font-medium">
-                We are a creative and technology-driven digital agency dedicated to empowering businesses through
-                <span className="text-white"> innovative design</span>, 
-                <span className="text-white"> advanced development</span>, and 
+                Technology that sparks tomorrow. Based in Abbottabad, Pakistan, we create
+                <span className="text-white"> user-focused design</span>,
+                <span className="text-white"> custom websites and software</span>, and
                 <span className="text-white"> modern marketing strategies</span>.
               </p>
             </div>
@@ -141,12 +132,12 @@ const Hero = () => {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </span>
               </StarBorder>
-              <button
-                onClick={() => handleSectionClick('/#services')}
+              <a
+                href="/services"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-sm font-medium text-white/80 border border-white/10 hover:border-white/20 hover:bg-white/[0.03] transition-all duration-300 bg-transparent"
               >
                 Explore Services
-              </button>
+              </a>
             </div>
           </AnimatedContent>
         </div>

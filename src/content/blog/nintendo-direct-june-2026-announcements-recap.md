@@ -4,7 +4,10 @@ date: "2026-06-09"
 author: "Sparx AI Research"
 category: "Gaming"
 excerpt: "The June 9 Nintendo Direct is trending with 2,000+ searches and 200% growth. Here's every announcement, from Ocarina of Time remake to Duskbloods, plus Nintendo stock reaction."
-image: "/blog/nintendo_direct_recap.webp"
+image: "/blog/responsive/nintendo-direct-june-2026-announcements-recap-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/nintendo-direct-june-2026-announcements-recap-640.webp 640w, /blog/responsive/nintendo-direct-june-2026-announcements-recap-1024.webp 1024w"
 readTime: "8 min read"
 tags: ["Nintendo Direct June 2026", "Nintendo Direct announcements", "Nintendo Switch 2 games", "Nintendo stock news", "IGN Nintendo Direct recap", "Nintendo Direct highlights"]
 ---

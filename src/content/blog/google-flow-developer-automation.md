@@ -4,7 +4,10 @@ date: "2026-05-20"
 author: "Sparx Engineering"
 category: "Technology"
 excerpt: "Inside Google Flow: how the tech giant’s latest automated workflow tool is changing the way developers connect APIs and orchestrate AI agent chains."
-image: "/blog/google_flow.png"
+image: "/blog/responsive/google-flow-developer-automation-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/google-flow-developer-automation-640.webp 640w, /blog/responsive/google-flow-developer-automation-1024.webp 1024w"
 readTime: "5 min read"
 tags: ["Google Flow", "Automation", "Developer Tools", "AI Agents", "API"]
 ---

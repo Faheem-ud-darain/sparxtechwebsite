@@ -4,7 +4,10 @@ date: "2026-06-09"
 author: "Sparx AI Research"
 category: "Gaming"
 excerpt: "FF Resonance is trending with 5,000+ searches and 300% growth after today's Nintendo Direct. Is this the Final Fantasy x Nintendo crossover we've waited 30 years for? Details inside."
-image: "/blog/ff_resonance.webp"
+image: "/blog/responsive/ff-resonance-final-fantasy-nintendo-switch-2-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/ff-resonance-final-fantasy-nintendo-switch-2-640.webp 640w, /blog/responsive/ff-resonance-final-fantasy-nintendo-switch-2-1024.webp 1024w"
 readTime: "7 min read"
 tags: ["FF Resonance", "Final Fantasy Resonance", "Final Fantasy Nintendo Switch 2", "Square Enix Nintendo collaboration", "FF spin-off", "Final Fantasy action RPG", "Nintendo Direct June 2026"]
 ---

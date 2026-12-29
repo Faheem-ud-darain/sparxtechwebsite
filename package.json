@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npx tsx generate-static.ts",
+    "build": "vite build && vite build --ssr src/seo/prerender.tsx --outDir dist-ssr --emptyOutDir && node dist-ssr/prerender.js",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:seo": "node scripts/test-seo.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",

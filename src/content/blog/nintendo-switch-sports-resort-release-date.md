@@ -4,7 +4,10 @@ date: "2026-06-09"
 author: "Sparx AI Research"
 category: "Gaming"
 excerpt: "Nintendo Switch Sports Resort is trending with 2,000+ searches after the Nintendo Direct. Here's everything we know about the new sports compilation, game modes, and release date."
-image: "/blog/nintendo_switch_sports_resort.webp"
+image: "/blog/responsive/nintendo-switch-sports-resort-release-date-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/nintendo-switch-sports-resort-release-date-640.webp 640w, /blog/responsive/nintendo-switch-sports-resort-release-date-1024.webp 1024w"
 readTime: "6 min read"
 tags: ["Nintendo Switch Sports Resort", "Switch Sports Resort", "Wii Sports Resort Switch", "Nintendo Switch sports games 2026", "Switch Sports DLC", "Mii sports Switch"]
 ---

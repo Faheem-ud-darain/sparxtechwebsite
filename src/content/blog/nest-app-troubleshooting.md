@@ -4,7 +4,10 @@ date: "2026-05-15"
 author: "Smart Home Tech"
 category: "Troubleshooting"
 excerpt: "Is your Nest app stuck on the loading screen or failing to connect? Our guide breaks down the latest fixes for Nest thermostats, cameras, and doorbells following the recent server updates."
-image: "/blog/nest.png"
+image: "/blog/responsive/nest-app-troubleshooting-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/nest-app-troubleshooting-640.webp 640w, /blog/responsive/nest-app-troubleshooting-1024.webp 1024w"
 readTime: "5 min read"
 tags: ["Nest App", "Google Home", "Smart Home", "Troubleshooting", "Tech Support"]
 ---

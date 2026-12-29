@@ -5,9 +5,8 @@ import { BlobCursor } from '@/components/animations/BlobCursor';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import Background from '@/components/animations/Background';
 import PageTransition from '@/components/animations/PageTransition';
-import Preloader from '@/components/animations/Preloader';
-import PageLoader from '@/components/animations/PageLoader';
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { lazy, Suspense } from 'react';
+import SEO from '@/components/SEO';
 import CookieConsent from '@/components/layout/CookieConsent';
 import Header from '@/components/layout/Header';
 import { SpeedInsights } from '@vercel/speed-insights/react';
@@ -28,14 +27,13 @@ const ServiceDetail = lazy(() => import('@/pages/ServiceDetail'));
 const ServicesIndex = lazy(() => import('@/pages/ServicesIndex'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
-function AnimatedRoutes({ isInitialLoading }: { isInitialLoading: boolean }) {
+function AnimatedRoutes() {
   const location = useLocation();
   
   return (
     <>
-      {!isInitialLoading && <PageLoader key={location.pathname} pathname={location.pathname} />}
       <Suspense fallback={null}>
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false}>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<PageTransition><Home /></PageTransition>} />
             <Route path="/about" element={<PageTransition><About /></PageTransition>} />
@@ -56,82 +54,26 @@ function AnimatedRoutes({ isInitialLoading }: { isInitialLoading: boolean }) {
   );
 }
 
-function App() {
-  const [loading, setLoading] = useState(() => {
-    if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
-    if ((window as any).__PRERENDER_INJECTED) return false;
-    
-    // Check if it's a performance bot, web vitals/lighthouse runner safely
-    let isBot = false;
-    try {
-      const userAgent = (navigator.userAgent || '').toLowerCase();
-      isBot = userAgent.includes('lighthouse') || 
-              userAgent.includes('speed-insights') || 
-              userAgent.includes('headless') || 
-              userAgent.includes('bot') || 
-              userAgent.includes('crawl');
-    } catch (e) {
-      // fallback if userAgent cannot be accessed
-    }
-
-    let preloaderCompleted = false;
-    try {
-      preloaderCompleted = typeof sessionStorage !== 'undefined' && sessionStorage.getItem('preloader-completed') === 'true';
-    } catch (e) {
-      // fallback for private/sandboxed windows
-    }
-
-    if (isBot || preloaderCompleted) {
-      return false;
-    }
-    return true;
-  });
-
-  useEffect(() => {
-    if (typeof window !== 'undefined' && (window as any).__PRERENDER_INJECTED) {
-      document.dispatchEvent(new Event('custom-render-trigger'));
-    }
-  }, []);
-
+export function AppContent({ isStatic = false }: { isStatic?: boolean }) {
   return (
     <div className="relative bg-[#030303] selection:bg-green-500/30 min-h-screen">
       <LazyMotion features={domAnimation}>
-        <AnimatePresence mode="wait">
-          {loading && (
-            <Preloader key="preloader" onComplete={() => {
-              setLoading(false);
-              try {
-                if (typeof sessionStorage !== 'undefined') {
-                  sessionStorage.setItem('preloader-completed', 'true');
-                }
-              } catch (e) {
-                // Ignore storage errors
-              }
-              // Trigger prerender for SSG
-              setTimeout(() => {
-                document.dispatchEvent(new Event('custom-render-trigger'));
-              }, 1000);
-            }} />
-          )}
-        </AnimatePresence>
-        
-        <main className="relative">
-          <SmoothScroll>
-            <Background />
-            <BlobCursor />
-            <Router>
-              <ScrollToTop />
-              <CookieConsent />
-              <Header />
-              <AnimatedRoutes isInitialLoading={loading} />
-              <SpeedInsights />
-              <Analytics />
-            </Router>
-          </SmoothScroll>
-        </main>
+        <SmoothScroll>
+          {!isStatic && <Background />}
+          {!isStatic && <BlobCursor />}
+          <SEO />
+          <ScrollToTop />
+          <CookieConsent />
+          <Header />
+          <AnimatedRoutes />
+          {!isStatic && <SpeedInsights />}
+          {!isStatic && <Analytics />}
+        </SmoothScroll>
       </LazyMotion>
     </div>
   );
 }
-
+function App() {
+  return <Router><AppContent /></Router>;
+}
 export default App;

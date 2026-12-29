@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { CONTACT_INFO } from '@/data/constants';
+export const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT?.trim();
 
 export interface ContactFormData {
   name: string;
@@ -8,7 +10,7 @@ export interface ContactFormData {
 
 interface UseContactFormReturn {
   formData: ContactFormData;
-  status: 'idle' | 'submitting' | 'success' | 'error';
+  status: 'idle' | 'submitting' | 'success' | 'error' | 'handoff';
   errorMessage: string | null;
   handleChange: (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -20,13 +22,6 @@ interface UseContactFormReturn {
 
 const INITIAL_STATE: ContactFormData = { name: '', email: '', message: '' };
 
-/**
- * Handles contact-form state, validation, and submission.
- *
- * By default it POSTs to the `/api/contact` endpoint (or wherever
- * VITE_CONTACT_ENDPOINT points). Swap out the fetch URL for any
- * backend you like — Formspree, Supabase Edge Function, etc.
- */
 export function useContactForm(): UseContactFormReturn {
   const [formData, setFormData] = useState<ContactFormData>(INITIAL_STATE);
   const [status, setStatus] = useState<UseContactFormReturn['status']>('idle');
@@ -51,23 +46,29 @@ export function useContactForm(): UseContactFormReturn {
     }
 
     try {
-      const endpoint =
-        import.meta.env.VITE_CONTACT_ENDPOINT || '/api/contact';
+      if (!contactEndpoint) {
+        const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
+        window.location.href = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent('SPARX project enquiry')}&body=${encodeURIComponent(body)}`;
+        setStatus('handoff');
+        return;
+      }
+      const endpoint = contactEndpoint;
 
       const res = await fetch(endpoint, {
         method: 'POST',
+        signal: AbortSignal.timeout(15000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
-      if (!res.ok) throw new Error(`Server responded with ${res.status}`);
+      if (!res.ok || res.headers.get('content-type')?.includes('text/html')) throw new Error(`Server responded with ${res.status}`);
 
       setStatus('success');
       setFormData(INITIAL_STATE);
-    } catch (err: unknown) {
+    } catch {
       setStatus('error');
       setErrorMessage(
-        err instanceof Error ? err.message : 'Something went wrong.',
+        'Unable to send your message. Please use the email or WhatsApp contact details instead.',
       );
     }
   };

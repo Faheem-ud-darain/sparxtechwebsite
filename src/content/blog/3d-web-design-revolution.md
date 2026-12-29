@@ -4,7 +4,10 @@ date: "2024-05-15"
 author: "Faheem Jadoon"
 category: "Design"
 excerpt: "Discover why immersive 3D experiences are becoming the gold standard for high-end digital agencies and how they impact conversion rates."
-image: "/blog/sparx-tech-agency-website.webp"
+image: "/blog/responsive/3d-web-design-revolution-1000.webp"
+imageWidth: 1000
+imageHeight: 1200
+imageSrcSet: "/blog/responsive/3d-web-design-revolution-640.webp 640w, /blog/responsive/3d-web-design-revolution-1000.webp 1000w"
 readTime: "5 min"
 tags: ["3D", "UX Design", "Trends"]
 ---

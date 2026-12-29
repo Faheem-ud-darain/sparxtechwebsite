@@ -4,7 +4,10 @@ date: "2026-06-09"
 author: "Sparx AI Research"
 category: "Gaming"
 excerpt: "Splatoon Raiders is trending with 500+ searches after the Nintendo Direct. This isn't Splatoon 4 – it's something completely different. Here's what we know about the new co-op action game."
-image: "/blog/splatoon_raiders.webp"
+image: "/blog/responsive/splatoon-raiders-switch-2-spin-off-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/splatoon-raiders-switch-2-spin-off-640.webp 640w, /blog/responsive/splatoon-raiders-switch-2-spin-off-1024.webp 1024w"
 readTime: "6 min read"
 tags: ["Splatoon Raiders", "Splatoon spin-off", "Splatoon action game", "Splatoon Switch 2", "Splatoon raiders gameplay", "Nintendo third-person shooter"]
 ---

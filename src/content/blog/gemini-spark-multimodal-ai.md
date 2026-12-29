@@ -4,7 +4,10 @@ date: "2026-05-20"
 author: "Sparx AI Research"
 category: "Technology"
 excerpt: "Discover how Google’s Gemini Spark, Gemini 3.5, and Gemini 3.5 Flash are setting new benchmarks for real-time multimodal AI intelligence."
-image: "/blog/gemini_spark.png"
+image: "/blog/responsive/gemini-spark-multimodal-ai-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/gemini-spark-multimodal-ai-640.webp 640w, /blog/responsive/gemini-spark-multimodal-ai-1024.webp 1024w"
 readTime: "5 min read"
 tags: ["Google", "Gemini Spark", "Gemini 3.5", "Multimodal AI", "Google IO"]
 ---

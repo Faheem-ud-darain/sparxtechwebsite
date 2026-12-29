@@ -4,7 +4,10 @@ date: "2026-06-09"
 author: "Sparx AI Research"
 category: "Gaming"
 excerpt: "Dragon's Dogma 2 Dark Arisen is trending at 500+ searches after the Nintendo Direct. The massive expansion adds a new island, vocations, and 20+ hours of content – release details inside."
-image: "/blog/dragons_dogma_2.webp"
+image: "/blog/responsive/dragons-dogma-2-dark-arisen-dlc-release-date-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/dragons-dogma-2-dark-arisen-dlc-release-date-640.webp 640w, /blog/responsive/dragons-dogma-2-dark-arisen-dlc-release-date-1024.webp 1024w"
 readTime: "6 min read"
 tags: ["Dragon's Dogma 2 Dark Arisen", "Dragon's Dogma 2 DLC", "Dragons Dogma 2 Dark Arisen release date", "Dragon's Dogma 2 expansion", "Capcom DLC 2026", "DD2 Dark Arisen"]
 ---

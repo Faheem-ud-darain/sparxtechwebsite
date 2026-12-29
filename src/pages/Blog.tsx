@@ -7,7 +7,6 @@ import { getPosts, getCategories, getInterestedCategories } from '@/lib/blog';
 import CategoryPillNav from '@/components/animations/CategoryPillNav';
 import { Link } from 'react-router-dom';
 import { Search, Filter, ArrowUpDown, Calendar, Clock, ArrowUpRight, Star } from 'lucide-react';
-import SEO from '@/components/SEO';
 
 const Blog = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -60,10 +59,7 @@ const Blog = () => {
 
   return (
     <div className="relative min-h-screen text-white selection:bg-green-500/30">
-      <SEO 
-        title="Insight & Innovation Blog" 
-        description="Explore the latest trends in 3D web design, custom software development, and digital marketing strategy from the experts at Sparx Studioz." 
-      />
+
 
       <main className="pt-32 pb-24 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
@@ -202,10 +198,14 @@ const Blog = () => {
                     {/* Image Area */}
                     <div className="relative aspect-video overflow-hidden">
                       <img 
-                        src={post.image} 
+                        src={post.image}
+                srcSet={post.imageSrcSet}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         alt={post.imageAlt || post.title}
                         width={post.imageWidth}
                         height={post.imageHeight}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-transparent" />
@@ -258,7 +258,7 @@ const Blog = () => {
       <Footer />
 
       {/* Mobile Floating Dock - Bottom Fixed */}
-      {createPortal(
+      {typeof document !== 'undefined' && createPortal(
         <div className="lg:hidden fixed bottom-[20px] left-1/2 -translate-x-1/2 w-[92%] z-[200] bg-black/80 backdrop-blur-3xl border border-white/10 rounded-2xl p-2 flex items-center gap-2 shadow-[0_20px_50px_rgba(0,0,0,0.9)] transition-all duration-300">
           {/* Mobile Search - Expandable */}
           <motion.div 

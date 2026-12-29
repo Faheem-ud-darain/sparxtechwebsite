@@ -4,7 +4,10 @@ date: "2026-06-09"
 author: "Sparx AI Research"
 category: "Gaming"
 excerpt: "Xenoblade Genesis is trending at 5K+ searches after the Nintendo Direct. Is this Xenoblade Chronicles 4 or something entirely new? Everything we know about Monolith Soft's next epic."
-image: "/blog/xenoblade_genesis.webp"
+image: "/blog/responsive/xenoblade-genesis-monolith-soft-switch-2-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/xenoblade-genesis-monolith-soft-switch-2-640.webp 640w, /blog/responsive/xenoblade-genesis-monolith-soft-switch-2-1024.webp 1024w"
 readTime: "6 min read"
 tags: ["Xenoblade Genesis", "Xenoblade Chronicles 4", "Monolith Soft new game", "Nintendo Switch 2 RPG", "Xenoblade open world", "Xenoblade release date 2026"]
 ---

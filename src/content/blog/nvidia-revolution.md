@@ -4,7 +4,10 @@ date: "2026-05-15"
 author: "Sparx Strategy Team"
 category: "Technology"
 excerpt: "Explore how Nvidia's latest architecture is empowering the next generation of real-time 3D rendering directly in the browser."
-image: "/blog/nvidia.png"
+image: "/blog/responsive/nvidia-revolution-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/nvidia-revolution-640.webp 640w, /blog/responsive/nvidia-revolution-1024.webp 1024w"
 readTime: "6 min read"
 tags: ["Nvidia", "3D Web", "GPU", "WebGL", "Innovation"]
 ---

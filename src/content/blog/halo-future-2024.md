@@ -4,7 +4,10 @@ date: "2024-05-15"
 author: "SparX Editorial"
 category: "Gaming"
 excerpt: "With recent updates and roadmap leaks, we explore where the Halo franchise is heading in 2024 and beyond."
-image: "/blog/halo-thumbnail.png"
+image: "/blog/responsive/halo-future-2024-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/halo-future-2024-640.webp 640w, /blog/responsive/halo-future-2024-1024.webp 1024w"
 readTime: "6 min"
 tags: ["Halo", "Xbox", "Gaming", "Master Chief", "Esports"]
 ---

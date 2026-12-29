@@ -4,7 +4,10 @@ date: "2024-05-15"
 author: "Digital Lifestyle"
 category: "Technology"
 excerpt: "With the 2024 lineup refresh, choosing the right Apple iPad is harder than ever. We break down the differences to help you decide."
-image: "/blog/apple-ipad-thumbnail.png"
+image: "/blog/responsive/apple-ipad-2024-guide-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/apple-ipad-2024-guide-640.webp 640w, /blog/responsive/apple-ipad-2024-guide-1024.webp 1024w"
 readTime: "7 min"
 tags: ["Apple", "iPad", "Tablet", "Tech Guide", "iPad Pro"]
 ---

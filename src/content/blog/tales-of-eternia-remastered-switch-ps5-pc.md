@@ -4,7 +4,10 @@ date: "2026-06-09"
 author: "Sparx AI Research"
 category: "Gaming"
 excerpt: "Tales of Eternia is trending with 500+ searches after the Nintendo Direct. The PS1 cult classic is finally getting a remaster – here's what's new and when it releases."
-image: "/blog/tales_of_eternia.webp"
+image: "/blog/responsive/tales-of-eternia-remastered-switch-ps5-pc-1024.webp"
+imageWidth: 1024
+imageHeight: 1024
+imageSrcSet: "/blog/responsive/tales-of-eternia-remastered-switch-ps5-pc-640.webp 640w, /blog/responsive/tales-of-eternia-remastered-switch-ps5-pc-1024.webp 1024w"
 readTime: "5 min read"
 tags: ["Tales of Eternia remaster", "Tales of Eternia Switch", "Tales of Eternia PS5", "Tales series remaster 2026", "JRPG remasters", "Tales of Eternia release date"]
 ---
